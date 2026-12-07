@@ -4,7 +4,6 @@ import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Button } from "../../atoms/controls/Button/Button";
 import { TextArea } from "../../atoms/controls/TextArea/TextArea";
-import { Divider } from "../../atoms/display/Divider/Divider";
 import { Icon } from "../../atoms/display/Icon/Icon";
 import { Text } from "../../atoms/display/Text/Text";
 import { Grid } from "../../atoms/layouts/Grid/grid";
@@ -93,15 +92,11 @@ export function FooterSection() {
           >
             04 / CONTACT
           </Text>
-          <Text size="caption" fontFamily="serif" italic color="neutral_300">
+          <Text size="caption" fontFamily="sans" color="neutral_300">
             Bandung · Remote
           </Text>
         </HorizontalLayout>
 
-        <Spacer height={14} />
-        <div className={`reveal-rule ${isVisible ? "is-visible" : ""}`}>
-          <Divider color="gold" thickness={1} />
-        </div>
         <Spacer height={isMobile ? 36 : 56} />
 
         <Grid columns={isMobile ? 1 : 2} gap={isMobile ? 36 : 64} scrollDirection="none">
@@ -120,10 +115,11 @@ export function FooterSection() {
                   fontFamily="serif"
                   weight="bold"
                   color="cream"
-                  style={{ lineHeight: "1.06" }}
+                  letterSpacing="0.01em"
+                  style={{ lineHeight: "1.04", textTransform: "uppercase" }}
                 >
                   Got a story{" "}
-                  <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
+                  <span style={{ color: "#e6c38d" }}>
                     worth telling?
                   </span>
                 </Text>
@@ -343,8 +339,6 @@ export function FooterSection() {
         </Grid>
 
         <Spacer height={56} />
-        <Divider color="neutral_700" thickness={1} />
-        <Spacer height={18} />
 
         <HorizontalLayout
           justify="space-between"
@@ -356,7 +350,7 @@ export function FooterSection() {
           <Text size="caption" color="neutral_400">
             © 2026 {PROFILE.fullName}
           </Text>
-          <Text size="caption" fontFamily="serif" italic color="gold">
+          <Text size="caption" fontFamily="sans" color="gold">
             “{PROFILE.motto}”
           </Text>
         </HorizontalLayout>

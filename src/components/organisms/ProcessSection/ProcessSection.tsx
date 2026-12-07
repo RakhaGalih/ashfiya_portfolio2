@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
-import { Divider } from "../../atoms/display/Divider/Divider";
 import { Text } from "../../atoms/display/Text/Text";
 import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/HorizontalLayout";
 import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
@@ -102,15 +101,11 @@ export function ProcessSection() {
           >
             02 / THE CRAFT
           </Text>
-          <Text size="caption" fontFamily="serif" italic color="neutral_300">
+          <Text size="caption" fontFamily="sans" color="neutral_300">
             Raw brief to final line
           </Text>
         </HorizontalLayout>
 
-        <Spacer height={14} />
-        <div className={`reveal-rule ${isVisible ? "is-visible" : ""}`}>
-          <Divider color="gold" thickness={1} />
-        </div>
         <Spacer height={isMobile ? 36 : 56} />
 
         <div
@@ -126,9 +121,16 @@ export function ProcessSection() {
             style={{ ["--reveal-delay" as string]: "80ms" }}
           >
             <VerticalLayout gap={20}>
-              <Text size="h1" fontFamily="serif" weight="bold" color="cream">
+              <Text
+                size="h1"
+                fontFamily="serif"
+                weight="bold"
+                color="cream"
+                letterSpacing="0.02em"
+                style={{ textTransform: "uppercase" }}
+              >
                 Data first.{" "}
-                <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
+                <span style={{ color: "#e6c38d" }}>
                   Then the line.
                 </span>
               </Text>
@@ -203,8 +205,8 @@ export function ProcessSection() {
 
                 <Text
                   size="h2"
-                  fontFamily="serif"
-                  italic
+                  fontFamily="sans"
+                  weight="semibold"
                   color="dark"
                   style={{ lineHeight: "1.35", minHeight: isMobile ? 84 : 96 }}
                 >
@@ -212,9 +214,7 @@ export function ProcessSection() {
                   <span className={styles.typeCaret}>|</span>
                 </Text>
 
-                <Spacer height={22} />
-                <Divider color="neutral_300" thickness={1} />
-                <Spacer height={12} />
+                <Spacer height={24} />
 
                 <HorizontalLayout
                   justify="space-between"
@@ -226,7 +226,7 @@ export function ProcessSection() {
                   <Text size="caption" weight="semibold" color="primary">
                     {active.kpi}
                   </Text>
-                  <Text size="caption" fontFamily="serif" italic color="neutral_600">
+                  <Text size="caption" fontFamily="sans" color="neutral_600">
                     Click card to flip ↻
                   </Text>
                 </HorizontalLayout>
@@ -274,9 +274,7 @@ export function ProcessSection() {
                   <span className={styles.typeCaretGold}>|</span>
                 </Text>
 
-                <Spacer height={22} />
-                <Divider color="neutral_700" thickness={1} />
-                <Spacer height={12} />
+                <Spacer height={24} />
 
                 <HorizontalLayout
                   justify="space-between"
@@ -288,7 +286,7 @@ export function ProcessSection() {
                   <Text size="caption" weight="semibold" color="gold">
                     {active.kpi}
                   </Text>
-                  <Text size="caption" fontFamily="serif" italic color="neutral_300">
+                  <Text size="caption" fontFamily="sans" color="neutral_300">
                     Click card to flip back ↻
                   </Text>
                 </HorizontalLayout>

@@ -9,7 +9,6 @@ import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Button } from "../../atoms/controls/Button/Button";
 import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
-import { Divider } from "../../atoms/display/Divider/Divider";
 import { Icon } from "../../atoms/display/Icon/Icon";
 import { Image } from "../../atoms/display/Image/Image";
 import { Text } from "../../atoms/display/Text/Text";
@@ -85,7 +84,7 @@ function MedalBadge({ rank }: { rank: 2 | 3 }) {
           y="46"
           textAnchor="middle"
           fill="#2b0007"
-          fontFamily="Georgia, serif"
+          fontFamily="'Barlow Condensed', 'Plus Jakarta Sans', sans-serif"
           fontWeight="700"
           fontSize="19"
         >
@@ -153,19 +152,13 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             </Text>
             <Text
               size="caption"
-              fontFamily="serif"
-              italic
+              fontFamily="sans"
               color="neutral_600"
               align={textAlign}
             >
               Play Reels below the phones or click any project
             </Text>
           </HorizontalLayout>
-
-          <Spacer height={14} />
-          <div className={`reveal-rule ${headVisible ? "is-visible" : ""}`}>
-            <Divider color="primary" thickness={1.5} />
-          </div>
         </div>
 
         {/* FEATURE 01 — HOOAPYN */}
@@ -178,7 +171,6 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             gap: isMobile ? 32 : 48,
             alignItems: "center",
             padding: isMobile ? "44px 0" : "72px 0",
-            borderBottom: "1px solid #cbb8b4",
           }}
         >
           <div
@@ -396,7 +388,6 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             gap: isMobile ? 32 : 56,
             alignItems: "center",
             padding: isMobile ? "44px 0" : "72px 0",
-            borderBottom: "1px solid #cbb8b4",
           }}
         >
           <div
@@ -680,8 +671,6 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             gap: isMobile ? 32 : 56,
             alignItems: "center",
             padding: isMobile ? "44px 0" : "72px 0",
-            borderTop: "1px solid #cbb8b4",
-            borderBottom: "1px solid #cbb8b4",
           }}
         >
           <div

@@ -1,25 +1,23 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ASSETS, PROFILE } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
-import { Button } from "../../atoms/controls/Button/Button";
 import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
 import { Icon } from "../../atoms/display/Icon/Icon";
 import { Image } from "../../atoms/display/Image/Image";
 import { Text } from "../../atoms/display/Text/Text";
 import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/HorizontalLayout";
-import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import { Stack } from "../../atoms/layouts/Stack/Stack";
-import { StackItem } from "../../atoms/layouts/Stack/StackItem";
 import { VerticalLayout } from "../../atoms/layouts/VerticalLayout/VerticalLayout";
 import { IconButton } from "../../molecules/IconButton/IconButton";
 import styles from "./HeroCover.module.css";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
-  { label: "Craft", href: "#process" },
   { label: "Works", href: "#works" },
   { label: "Contact", href: "#contact" },
 ];
+
+const ROTATING_ROLES = ["Copywriter", "Storyteller", "Researcher"];
 
 const MARQUEE_TOKENS = [
   "80 Published Articles",
@@ -33,6 +31,38 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
   const { isMobile } = useBreakpoint();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [navVisible, setNavVisible] = useState(true);
+  const [navScrolled, setNavScrolled] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
+    }, 2600);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      setNavScrolled(currentY > 40);
+
+      if (currentY <= 40) {
+        setNavVisible(true);
+      } else if (currentY > lastScrollY.current + 6 && currentY > 80) {
+        setNavVisible(false);
+        setMobileMenuOpen(false);
+      } else if (currentY < lastScrollY.current - 4) {
+        setNavVisible(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollToSection = (href: string) => {
     setMobileMenuOpen(false);
@@ -56,31 +86,27 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
     >
       <div className={styles.heroGrain} />
 
-      <div className={styles.inner}>
-        {/* TOP MAGAZINE MASTHEAD NAVIGATION */}
-        <nav className={styles.navBar} aria-label="Primary navigation">
+      {/* SMART STICKY NAVIGATION (Hides on scroll down, reveals on scroll up) */}
+      <nav
+        className={`${styles.navBar} ${
+          navScrolled ? styles.navBarScrolled : ""
+        } ${!navVisible ? styles.navBarHidden : ""}`}
+        aria-label="Primary navigation"
+      >
+        <div className={styles.navInner}>
           <HorizontalLayout
-            justify="space-between"
+            justify={isMobile ? "flex-end" : "center"}
             align="center"
             mainAxisSize="max"
             gap={16}
           >
-            <Text
-              size="overline"
-              color="gold"
-              letterSpacing="0.22em"
-              style={{ textTransform: "uppercase" }}
-            >
-              ISSUE 01 · 2026
-            </Text>
-
             {!isMobile ? (
-              <HorizontalLayout gap={34} align="center">
+              <HorizontalLayout gap={44} align="center">
                 {NAV_ITEMS.map((item) => (
                   <ClickableText
                     key={item.href}
                     size="caption"
-                    fontFamily="serif"
+                    fontFamily="sans"
                     weight="semibold"
                     color="cream"
                     className={styles.navLink}
@@ -104,17 +130,6 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 }}
               />
             )}
-
-            {!isMobile && (
-              <Text
-                size="overline"
-                color="cream"
-                letterSpacing="0.18em"
-                style={{ opacity: 0.82, textTransform: "uppercase" }}
-              >
-                {PROFILE.location}
-              </Text>
-            )}
           </HorizontalLayout>
 
           {isMobile && mobileMenuOpen && (
@@ -124,7 +139,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                   <ClickableText
                     key={item.href}
                     size="body"
-                    fontFamily="serif"
+                    fontFamily="sans"
                     weight="semibold"
                     color="cream"
                     className={styles.navLink}
@@ -136,12 +151,15 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
               </VerticalLayout>
             </div>
           )}
-        </nav>
+        </div>
+      </nav>
+
+      <div className={styles.inner}>
 
         {/* EDITORIAL MAGAZINE COVER STAGE */}
         <div className={styles.coverStage}>
           <HorizontalLayout
-            justify="space-between"
+            justify="center"
             align="center"
             mainAxisSize="max"
             style={{ maxWidth: 940, marginBottom: 18 }}
@@ -153,14 +171,6 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
               style={{ textTransform: "uppercase" }}
             >
               {PROFILE.fullName}
-            </Text>
-            <Text
-              size="overline"
-              color="gold"
-              letterSpacing="0.18em"
-              style={{ textTransform: "uppercase" }}
-            >
-              {PROFILE.degree}
             </Text>
           </HorizontalLayout>
 
@@ -188,29 +198,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.45}px, 0)`,
               }}
             >
-              {/* Tilted Motto Stamp (Left) */}
-              <div
-                className={styles.floatingStickerLeft}
-                data-cursor="MOTTO"
-                onClick={() => scrollToSection("#about")}
-                style={{
-                  transform: `translate3d(${-tilt.x * 0.7}px, ${-tilt.y * 0.6}px, 0) rotate(-6deg)`,
-                }}
-              >
-                <Text
-                  size="overline"
-                  color="primary"
-                  letterSpacing="0.18em"
-                  style={{ textTransform: "uppercase", marginBottom: 4 }}
-                >
-                  MOTTO
-                </Text>
-                <Text size="h4" fontFamily="serif" italic weight="bold" color="primary">
-                  “{PROFILE.motto}”
-                </Text>
-              </div>
-
-              {/* Rotating Circular Magazine Stamp (Right) */}
+              {/* Rotating Circular Magazine Stamp (Lower Right) */}
               <div
                 className={styles.circularSeal}
                 data-cursor="SCROLL"
@@ -260,57 +248,18 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 <div className={styles.portraitVignette} />
               </div>
 
-              {/* Copywriter Pill */}
-              <StackItem bottom={16} right={isMobile ? 12 : -26} zIndex={4}>
-                <div className={styles.roleBadge}>
-                  <span
-                    style={{
-                      width: 7,
-                      height: 7,
-                      borderRadius: "50%",
-                      backgroundColor: "#c99b56",
-                      display: "inline-block",
-                    }}
-                  />
-                  <Text
-                    size="label"
-                    fontFamily="serif"
-                    weight="semibold"
-                    color="cream"
-                    letterSpacing="0.22em"
-                    style={{ textTransform: "uppercase" }}
-                  >
-                    {PROFILE.roleLabel}
-                  </Text>
-                </div>
-              </StackItem>
+              {/* Rotating Role Subtitle beside Portrait (under "Portfolio") */}
+              <div className={styles.roleSide} aria-live="polite">
+                <span className={styles.rolePrefix}>A</span>
+                <span
+                  key={ROTATING_ROLES[roleIndex]}
+                  className={styles.roleWord}
+                >
+                  {ROTATING_ROLES[roleIndex]}
+                </span>
+              </div>
             </div>
           </Stack>
-
-          <Spacer height={24} />
-
-          <div
-            className={styles.mobileMottoPill}
-            onClick={() => scrollToSection("#about")}
-          >
-            <Text size="caption" fontFamily="serif" italic weight="bold" color="primary">
-              “{PROFILE.motto}”
-            </Text>
-          </div>
-
-          <div data-cursor="READ">
-            <Button
-              variant="primary"
-              color="primary"
-              className={styles.heroBtnRed}
-              onClick={() => scrollToSection("#works")}
-            >
-              <HorizontalLayout gap={8} align="center">
-                <span>Selected Works</span>
-                <Icon icon="ArrowDown" size={16} color="cream" />
-              </HorizontalLayout>
-            </Button>
-          </div>
         </div>
       </div>
 

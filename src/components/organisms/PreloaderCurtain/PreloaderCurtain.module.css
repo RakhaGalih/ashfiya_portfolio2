@@ -67,8 +67,8 @@
 }
 
 .counter {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 1;
   color: var(--cream);

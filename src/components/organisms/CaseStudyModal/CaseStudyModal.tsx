@@ -3,7 +3,6 @@ import type { CaseStudy } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { Button } from "../../atoms/controls/Button/Button";
 import { Container } from "../../atoms/display/Container/Container";
-import { Divider } from "../../atoms/display/Divider/Divider";
 import { Image } from "../../atoms/display/Image/Image";
 import { Text } from "../../atoms/display/Text/Text";
 import { Grid } from "../../atoms/layouts/Grid/grid";
@@ -386,8 +385,6 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
               </VerticalLayout>
             </Grid>
 
-            <Divider color="neutral_300" />
-
             <VerticalLayout gap={10} fullWidth align={layoutAlign}>
               <Text
                 size="overline"
@@ -423,8 +420,8 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                   </Text>
                   <Text
                     size="subtitle"
-                    fontFamily="serif"
-                    italic
+                    fontFamily="sans"
+                    weight="medium"
                     color="dark"
                     align={textAlign}
                   >

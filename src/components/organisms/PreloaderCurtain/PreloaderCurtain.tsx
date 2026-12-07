@@ -89,7 +89,7 @@ export function PreloaderCurtain({ onComplete }: { onComplete: () => void }) {
         <Text size="caption" color="neutral_300" style={{ opacity: 0.78 }}>
           {PROFILE.fullName}
         </Text>
-        <Text size="caption" fontFamily="serif" italic color="gold">
+        <Text size="caption" fontFamily="sans" color="gold">
           Copywriter · Research &amp; Story
         </Text>
       </HorizontalLayout>

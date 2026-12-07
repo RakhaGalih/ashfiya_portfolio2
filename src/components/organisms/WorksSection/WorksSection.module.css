@@ -277,7 +277,6 @@
 
 .indexRow {
   padding: 22px 16px;
-  border-bottom: 1px solid #cbb8b4;
   cursor: pointer;
   transition:
     background-color 0.25s ease,

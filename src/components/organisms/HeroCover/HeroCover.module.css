@@ -9,13 +9,16 @@
   }
 }
 
-@keyframes heroFloatSlow {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-6deg);
+@keyframes roleRotateIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
   }
-  50% {
-    transform: translateY(-9px) rotate(-3deg);
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
   }
 }
 
@@ -64,7 +67,7 @@
   width: 100%;
   max-width: 1260px;
   margin: 0 auto;
-  padding: 22px 32px 28px;
+  padding: 78px 32px 28px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -72,9 +75,36 @@
 }
 
 .navBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
   width: 100%;
-  border-bottom: 1px solid rgba(250, 246, 240, 0.16);
-  padding-bottom: 14px;
+  background: transparent;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.navBarScrolled {
+  background: rgba(43, 0, 7, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(24, 0, 5, 0.22);
+}
+
+.navBarHidden {
+  transform: translateY(-110%);
+}
+
+.navInner {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 18px 32px;
 }
 
 .navLink {
@@ -124,8 +154,8 @@
 
 .portraitWrap {
   position: relative;
-  width: min(355px, 78vw);
-  margin-top: -28px;
+  width: min(440px, 84vw);
+  margin-top: -40px;
   transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
@@ -161,47 +191,39 @@
     radial-gradient(circle at 50% 42%, transparent 48%, rgba(28, 3, 8, 0.58) 100%);
 }
 
-.roleBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 18px;
-  border-radius: 999px;
-  background: rgba(38, 0, 6, 0.86);
-  border: 1px solid rgba(201, 155, 86, 0.55);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-}
-
-.floatingStickerLeft {
+.roleSide {
   position: absolute;
-  left: -175px;
-  top: 56%;
-  z-index: 6;
-  background: var(--cream);
-  color: #4a000d;
-  padding: 14px 18px;
-  border-radius: 4px;
-  border: 1.5px solid #c99b56;
-  box-shadow: 0 18px 40px rgba(10, 0, 2, 0.48);
-  max-width: 210px;
-  cursor: pointer;
-  transition: box-shadow 0.3s ease;
-  animation: heroFloatSlow 5.8s ease-in-out infinite;
+  top: 24px;
+  left: calc(100% + 26px);
+  z-index: 5;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.34em;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.75vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(250, 246, 240, 0.9);
+  pointer-events: none;
 }
 
-.mobileMottoPill {
-  display: none;
+.rolePrefix {
+  opacity: 0.82;
 }
 
-.floatingStickerLeft:hover {
-  box-shadow: 0 22px 46px rgba(10, 0, 2, 0.55);
+.roleWord {
+  display: inline-block;
+  min-width: 10.5ch;
+  color: var(--cream);
+  font-weight: 400;
+  animation: roleRotateIn 0.55s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
 .circularSeal {
   position: absolute;
-  right: -128px;
-  top: 26%;
+  right: -148px;
+  bottom: 12%;
   width: 126px;
   height: 126px;
   cursor: pointer;
@@ -231,8 +253,6 @@
   z-index: 3;
   width: 100%;
   background: #230006;
-  border-top: 1px solid rgba(201, 155, 86, 0.42);
-  border-bottom: 1px solid rgba(201, 155, 86, 0.28);
   overflow: hidden;
   padding: 13px 0;
 }
@@ -250,36 +270,14 @@
   align-items: center;
   gap: 18px;
   padding-right: 24px;
-  font-family: var(--font-serif);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cream);
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.heroBtnRed {
-  background-color: #7d0c21 !important;
-  color: #faf6f0 !important;
-  border: 1.5px solid #c99b56 !important;
-  border-radius: 999px !important;
-  padding: 13px 30px !important;
-}
-
-.heroBtnRed:hover {
-  background-color: #a3122c !important;
-  color: #faf6f0 !important;
-  border-color: #faf6f0 !important;
-  box-shadow: 0 12px 28px rgba(163, 18, 44, 0.45) !important;
-}
-
-.heroBtnRed:hover * {
-  color: #faf6f0 !important;
-}
-
-.heroBtnRed:hover svg {
-  stroke: #faf6f0 !important;
 }
 
 .mobileMenuPanel {
@@ -292,21 +290,21 @@
 }
 
 @media (max-width: 1024px) {
-  .floatingStickerLeft,
   .circularSeal {
     display: none;
   }
+}
 
-  .mobileMottoPill {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10px 20px;
-    border-radius: 10px;
-    background: rgba(250, 246, 240, 0.95);
-    border: 1.5px solid #c99b56;
-    box-shadow: 0 10px 24px rgba(10, 0, 2, 0.35);
-    margin-bottom: 16px;
+@media (max-width: 900px) {
+  .roleSide {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .roleWord {
+    min-width: auto;
   }
 }
 
@@ -316,9 +314,13 @@
   }
 
   .inner {
-    padding: 14px 16px 22px;
+    padding: 66px 16px 22px;
     justify-content: flex-start;
     gap: 16px;
+  }
+
+  .navInner {
+    padding: 12px 16px;
   }
 
   .coverStage {
@@ -333,7 +335,7 @@
   }
 
   .portraitWrap {
-    width: min(295px, 84vw);
+    width: min(350px, 88vw);
     margin-top: -16px;
   }
 }
