@@ -24,111 +24,108 @@ interface WorksSectionProps {
   onSelectCase: (item: CaseStudy) => void;
 }
 
-function MedalBadge({ rank }: { rank: 2 | 3 }) {
-  const isSilver = rank === 2;
-  const gradId = isSilver ? "silverMedalGrad" : "bronzeMedalGrad";
-  return (
-    <div
-      className={styles.medalHolder}
-      title={isSilver ? "Juara II (Perak)" : "Juara III (Perunggu)"}
-    >
-      <svg width="52" height="64" viewBox="0 0 52 64" fill="none">
-        <defs>
-          <linearGradient
-            id="silverMedalGrad"
-            x1="6"
-            y1="20"
-            x2="46"
-            y2="60"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="45%" stopColor="#cfd6df" />
-            <stop offset="100%" stopColor="#7f8894" />
-          </linearGradient>
-          <linearGradient
-            id="bronzeMedalGrad"
-            x1="6"
-            y1="20"
-            x2="46"
-            y2="60"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#f5cfb0" />
-            <stop offset="48%" stopColor="#c6834e" />
-            <stop offset="100%" stopColor="#7c451e" />
-          </linearGradient>
-        </defs>
-        <path d="M14 0H24L27 24H19L14 0Z" fill="#4a000d" />
-        <path d="M38 0H28L25 24H33L38 0Z" fill="#730d1f" />
-        <path d="M17 0H21L24 24H21L17 0Z" fill="#c99b56" />
-        <path d="M35 0H31L28 24H31L35 0Z" fill="#c99b56" />
-        <circle
-          cx="26"
-          cy="40"
-          r="20"
-          fill={`url(#${gradId})`}
-          stroke="#4a000d"
-          strokeWidth="1.5"
-        />
-        <circle
-          cx="26"
-          cy="40"
-          r="15.5"
-          fill="none"
-          stroke="rgba(255,255,255,0.65)"
-          strokeWidth="1"
-        />
-        <text
-          x="26"
-          y="46"
-          textAnchor="middle"
-          fill="#2b0007"
-          fontFamily="'Barlow Condensed', 'Plus Jakarta Sans', sans-serif"
-          fontWeight="700"
-          fontSize="19"
-        >
-          {rank}
-        </text>
-      </svg>
-    </div>
-  );
+interface EditorialProjectCard {
+  id: string;
+  caseId: string;
+  topLeftTag: string;
+  topRightBadge: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  imageSrc: string;
+  imagePosition?: string;
+  imageFit?: "cover" | "contain";
+  wide?: boolean;
 }
+
+const OTHER_PROJECTS: EditorialProjectCard[] = [
+  {
+    id: "disakerja-fortex",
+    caseId: "disakerja-fortex",
+    topLeftTag: "UI/UX COMPETITION // 2025",
+    topRightBadge: "2ND PLACE",
+    kicker: "JUARA II · FORTEX 5.0 NATIONAL WINNER",
+    title: "DISAKERJA — FORTEX 5.0",
+    subtitle: "Disability Employment Research, Interviews & App Prototype",
+    imageSrc: ASSETS.competitions[0].src,
+    imagePosition: "center 22%",
+  },
+  {
+    id: "business-pitch-2023",
+    caseId: "business-pitch-2023",
+    topLeftTag: "BUSINESS PITCH // 2023",
+    topRightBadge: "2ND PLACE",
+    kicker: "JUARA II · BUSINESS PITCHING DEMO",
+    title: "OUR PRIORITY — BUSINESS PITCH",
+    subtitle: "Problem Analysis, App Prototyping & Live Pitch Narrative",
+    imageSrc: ASSETS.competitions[1].src,
+    imagePosition: "center 22%",
+  },
+  {
+    id: "ncc-essay-2026",
+    caseId: "ncc-essay-2026",
+    topLeftTag: "ANALYTICAL ESSAY // 2026",
+    topRightBadge: "3RD PLACE",
+    kicker: "BRONZE MEDALIST · NUSANTARA CREATIVE COMP.",
+    title: "BLOCKCHAIN ESSAY — NCC",
+    subtitle: "Conceptual Research, Process Flowchart & Narrative Writing",
+    imageSrc: ASSETS.competitions[2].src,
+    imagePosition: "center 22%",
+  },
+  {
+    id: "lecture-quant-research",
+    caseId: "lecture-quant-research",
+    topLeftTag: "ACADEMIC RESEARCH // S-2",
+    topRightBadge: "N = 306",
+    kicker: "EXCEL · SPSS · SMARTPLS · EVIEWS",
+    title: "QUANTITATIVE RESEARCH PROJECTS",
+    subtitle: "Generational Cohort Path Analysis & Academic Paper Writing",
+    imageSrc: ASSETS.research[0].src,
+    imagePosition: "center top",
+  },
+  {
+    id: "ima-kpi-system",
+    caseId: "ima-kpi-system",
+    topLeftTag: "ORGANIZATION SYSTEM // 2025",
+    topRightBadge: "40 STAFF · 6 DIVISIONS",
+    kicker: "IMA SC TELKOM UNIVERSITY · QUARTERLY SCORECARD",
+    title: "BUILD KPI SYSTEM — IMA SC TELKOM",
+    subtitle: "End-to-End Performance Evaluation Dashboard Managed Every 3 Months",
+    imageSrc: ASSETS.kpi.src,
+    imagePosition: "center top",
+    wide: true,
+  },
+];
 
 export function WorksSection({ onSelectCase }: WorksSectionProps) {
   const { isMobile } = useBreakpoint();
   const { ref: headRef, isVisible: headVisible } = useScrollReveal<HTMLDivElement>();
   const { ref: hooapynRef, isVisible: hooapynVisible } = useScrollReveal<HTMLDivElement>();
   const { ref: goodstatsRef, isVisible: goodstatsVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: compRef, isVisible: compVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: researchRef, isVisible: researchVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: kpiRef, isVisible: kpiVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollReveal<HTMLDivElement>();
 
   const [activeReel, setActiveReel] = useState(1);
   const [playingReelId, setPlayingReelId] = useState<string | null>(null);
   const [articleIdx, setArticleIdx] = useState(0);
-  const [researchIdx, setResearchIdx] = useState(0);
 
   const hooapynCase = CASE_STUDIES[0];
   const goodstatsCase = CASE_STUDIES[1];
-  const researchCase = CASE_STUDIES[5];
-  const kpiCase = CASE_STUDIES[6];
   const currentArticle = ASSETS.articles[articleIdx];
-  const currentResearch = ASSETS.research[researchIdx];
 
   const textAlign = isMobile ? "center" : "left";
   const layoutAlign = isMobile ? "center" : "flex-start";
   const rowJustify = isMobile ? "center" : "flex-start";
 
   return (
-    <section
-      id="works"
-      style={{
-        backgroundColor: "var(--cream)",
-        padding: isMobile ? "84px 20px" : "136px 36px",
-      }}
-    >
-      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+    <section id="works">
+      {/* TOP HALF — CREAM BACKGROUND (Hooapyn + GoodStats) */}
+      <div
+        style={{
+          backgroundColor: "var(--cream)",
+          padding: isMobile ? "84px 20px 64px" : "136px 36px 88px",
+        }}
+      >
+        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         {/* Header Reveal */}
         <div
           ref={headRef}
@@ -320,18 +317,21 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
                     <div className={styles.phoneScreen}>
                       <div className={styles.dynamicIsland} />
 
-                      {isPlaying && post.reelCode ? (
-                        <iframe
-                          title={post.hook}
-                          src={`https://www.instagram.com/reel/${post.reelCode}/embed/`}
+                      {isPlaying && post.videoSrc ? (
+                        <video
+                          src={post.videoSrc}
+                          poster={post.src}
+                          controls
+                          autoPlay
+                          playsInline
+                          loop
+                          onClick={(e) => e.stopPropagation()}
                           style={{
                             width: "100%",
                             height: "100%",
-                            border: "none",
+                            objectFit: "cover",
                             backgroundColor: "#140507",
                           }}
-                          allow="autoplay; encrypted-media; picture-in-picture"
-                          allowFullScreen
                         />
                       ) : (
                         <Image
@@ -350,7 +350,7 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
 
                   {/* Play Button BELOW Phone */}
                   <div className={styles.phoneActions}>
-                    {post.reelCode && (
+                    {post.videoSrc && (
                       <button
                         type="button"
                         className={styles.playUnderBtn}
@@ -555,11 +555,21 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
           </div>
         </div>
 
-        {/* FEATURE 03 — COMPETITIONS */}
+        </div>
+      </div>
+
+      {/* BOTTOM HALF — MAROON BACKGROUND (Competitions, Research & Systems) */}
+      <div
+        style={{
+          background: "linear-gradient(180deg, #4a000d 0%, #300008 100%)",
+          padding: isMobile ? "72px 20px 84px" : "108px 36px 128px",
+          color: "var(--cream)",
+        }}
+      >
         <div
-          ref={compRef}
-          className={`reveal-block ${compVisible ? "is-visible" : ""}`}
-          style={{ padding: isMobile ? "44px 0" : "72px 0" }}
+          ref={gridRef}
+          className={`reveal-block ${gridVisible ? "is-visible" : ""}`}
+          style={{ maxWidth: 1120, margin: "0 auto" }}
         >
           <HorizontalLayout
             justify={isMobile ? "center" : "space-between"}
@@ -568,378 +578,93 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             gap={10}
             mainAxisSize="max"
           >
-            <div
-              className="reveal-stagger"
-              style={{ ["--reveal-delay" as string]: "60ms" }}
+            <Text
+              size="overline"
+              color="gold"
+              letterSpacing="0.24em"
+              align={textAlign}
+              style={{ textTransform: "uppercase" }}
             >
-              <Text
-                size="h2"
-                fontFamily="serif"
-                weight="bold"
-                color="primary"
-                align={textAlign}
-              >
-                Competitions
-              </Text>
-            </div>
-            <div
-              className="reveal-stagger"
-              style={{ ["--reveal-delay" as string]: "140ms" }}
-            >
-              <Text size="caption" color="neutral_600" align={textAlign}>
-                2 Silver Medals · 1 Bronze Medal
-              </Text>
-            </div>
+              04 / COMPETITIONS, RESEARCH &amp; SYSTEMS
+            </Text>
+            <Text size="caption" color="neutral_300" align={textAlign}>
+              Click any project card to open full case study
+            </Text>
           </HorizontalLayout>
 
-          <Spacer height={32} />
+          <Spacer height={28} />
 
-          <Grid columns={isMobile ? 1 : 3} gap={24} scrollDirection="none">
-            {ASSETS.competitions.map((comp, idx) => {
-              const matchedCase = CASE_STUDIES.find((c) => c.id === comp.id);
-              const rotation = idx === 0 ? "-1.5deg" : idx === 1 ? "1deg" : "-1deg";
+          <div className={styles.projectCardGrid}>
+            {OTHER_PROJECTS.map((proj, idx) => {
+              const matchedCase = CASE_STUDIES.find((c) => c.id === proj.caseId);
               return (
                 <div
-                  key={comp.id}
-                  className="reveal-stagger"
-                  style={{ ["--reveal-delay" as string]: `${180 + idx * 170}ms` }}
+                  key={proj.id}
+                  className={`reveal-stagger ${
+                    proj.wide ? styles.projectCardWideWrap : ""
+                  }`}
+                  style={{ ["--reveal-delay" as string]: `${idx * 90}ms` }}
                 >
                   <div
+                    role="button"
+                    tabIndex={0}
                     data-cursor="OPEN"
-                    className={styles.polaroidCard}
-                    style={{ transform: isMobile ? "none" : `rotate(${rotation})` }}
+                    className={`${styles.projectCard} ${
+                      proj.wide ? styles.projectCardWide : ""
+                    }`}
                     onClick={() => matchedCase && onSelectCase(matchedCase)}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && matchedCase) {
+                        e.preventDefault();
+                        onSelectCase(matchedCase);
+                      }
+                    }}
                   >
-                    <MedalBadge rank={comp.rank} />
-
-                    <div
-                      style={{
-                        width: "100%",
-                        aspectRatio: "4 / 4",
-                        overflow: "hidden",
-                        borderRadius: "2px",
-                        backgroundColor: "#f2ebe0",
-                      }}
-                    >
-                      <Image
-                        src={comp.src}
-                        alt={comp.title}
-                        width="100%"
-                        height="100%"
-                        fit="cover"
-                        objectPosition="center 22%"
-                        skeleton={false}
+                    {/* Visual Background */}
+                    <div className={styles.projectCardMedia}>
+                      <img
+                        src={proj.imageSrc}
+                        alt={proj.title}
+                        className={styles.projectCardImg}
+                        style={{
+                          objectPosition: proj.imagePosition ?? "center center",
+                        }}
                       />
                     </div>
-                    <Spacer height={12} />
-                    <Text
-                      size="overline"
-                      color="primary"
-                      letterSpacing="0.14em"
-                      align={textAlign}
-                    >
-                      {comp.medalLabel} · {comp.award}
-                    </Text>
-                    <Spacer height={4} />
-                    <Text
-                      size="h4"
-                      fontFamily="serif"
-                      weight="bold"
-                      color="dark"
-                      align={textAlign}
-                    >
-                      {comp.title}
-                    </Text>
-                    <Spacer height={4} />
-                    <Text size="caption" color="neutral_600" align={textAlign}>
-                      {comp.caption}
-                    </Text>
+
+                    {/* Top Meta Bar */}
+                    <div className={styles.projectCardTop}>
+                      <span className={styles.projectTopTag}>
+                        {proj.topLeftTag}
+                      </span>
+                      <span className={styles.projectTopBadge}>
+                        {proj.topRightBadge}
+                      </span>
+                    </div>
+
+                    {/* Deep Maroon Editorial Gradient Overlay */}
+                    <div className={styles.projectCardShade} aria-hidden="true" />
+
+                    {/* Bottom Info + Arrow */}
+                    <div className={styles.projectCardBottom}>
+                      <div className={styles.projectCardMeta}>
+                        <span className={styles.projectCardKicker}>
+                          {proj.kicker}
+                        </span>
+                        <h3 className={styles.projectCardTitle}>{proj.title}</h3>
+                        <p className={styles.projectCardSubtitle}>
+                          {proj.subtitle}
+                        </p>
+                      </div>
+
+                      <span className={styles.projectCardArrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
             })}
-          </Grid>
-        </div>
-
-        {/* FEATURE 04 — EDUCATION & RESEARCH CONTRIBUTION (S-2 Manajemen) */}
-        <div
-          ref={researchRef}
-          className={`reveal-block ${researchVisible ? "is-visible" : ""}`}
-          style={{
-            display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr",
-            gap: isMobile ? 32 : 56,
-            alignItems: "center",
-            padding: isMobile ? "44px 0" : "72px 0",
-          }}
-        >
-          <div
-            className="reveal-left"
-            style={{ ["--reveal-delay" as string]: "80ms" }}
-          >
-            <VerticalLayout gap={18} align={layoutAlign}>
-              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
-                <Text size="overline" color="primary" letterSpacing="0.18em">
-                  04 · EDUCATION &amp; RESEARCH
-                </Text>
-                <StatusBadge variant="neutral_400">
-                  S-2 Manajemen · Telkom Univ.
-                </StatusBadge>
-              </HorizontalLayout>
-
-              <Text
-                size="h1"
-                fontFamily="serif"
-                weight="bold"
-                color="dark"
-                align={textAlign}
-              >
-                {researchCase.title}
-              </Text>
-
-              <Text
-                size="body"
-                color="neutral_700"
-                align={textAlign}
-                style={{ maxWidth: 440 }}
-              >
-                {researchCase.summary}
-              </Text>
-
-              <Grid columns={2} gap={18} scrollDirection="none">
-                <InfoItem
-                  label="Survey Sample"
-                  align={textAlign}
-                  value={
-                    <CountUpText
-                      end={306}
-                      prefix="N = "
-                      active={researchVisible}
-                    />
-                  }
-                />
-                <InfoItem
-                  label="Analytical Stack"
-                  align={textAlign}
-                  value={
-                    <CountUpText
-                      end={4}
-                      suffix=" Statistical Tools"
-                      active={researchVisible}
-                    />
-                  }
-                />
-              </Grid>
-
-              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
-                <Button
-                  variant="primary"
-                  color="primary"
-                  onClick={() => onSelectCase(researchCase)}
-                  style={{ borderRadius: "999px", padding: "11px 24px" }}
-                >
-                  <HorizontalLayout gap={8} align="center">
-                    <span>View Case &amp; Tables</span>
-                    <Icon icon="arrowRight" size={15} color="white" />
-                  </HorizontalLayout>
-                </Button>
-              </HorizontalLayout>
-            </VerticalLayout>
-          </div>
-
-          <div
-            className="reveal-right"
-            style={{ ["--reveal-delay" as string]: "200ms" }}
-          >
-            <div
-              className={styles.articleCard}
-              data-cursor="FLIP"
-              onClick={() =>
-                setResearchIdx((prev) => (prev + 1) % ASSETS.research.length)
-              }
-            >
-              <HorizontalLayout
-                justify="space-between"
-                align="center"
-                mainAxisSize="max"
-                gap={8}
-              >
-                <Text size="overline" color="primary" letterSpacing="0.16em">
-                  TABLE 0{researchIdx + 1} / 0{ASSETS.research.length}
-                </Text>
-
-                <button
-                  type="button"
-                  className={styles.flipPillBtn}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setResearchIdx((prev) => (prev + 1) % ASSETS.research.length);
-                  }}
-                >
-                  Click to Flip Table ↻
-                </button>
-              </HorizontalLayout>
-
-              <Spacer height={14} />
-
-              <div key={currentResearch.src} className={styles.researchStage}>
-                <Image
-                  src={currentResearch.src}
-                  alt={currentResearch.tag}
-                  width="100%"
-                  height="100%"
-                  fit="contain"
-                  skeleton={false}
-                />
-              </div>
-
-              <Spacer height={12} />
-              <Text size="caption" color="neutral_700" align="center">
-                {currentResearch.caption}
-              </Text>
-            </div>
-          </div>
-        </div>
-
-        {/* FEATURE 05 — ORGANIZATION PROJECT (Build KPI System) */}
-        <div
-          ref={kpiRef}
-          className={`reveal-block ${kpiVisible ? "is-visible" : ""}`}
-          style={{
-            display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "1.05fr 0.95fr",
-            gap: isMobile ? 32 : 56,
-            alignItems: "center",
-            padding: isMobile ? "44px 0 0" : "72px 0 0",
-          }}
-        >
-          <div
-            className="reveal-left"
-            style={{ ["--reveal-delay" as string]: "80ms" }}
-          >
-            <div
-              className={styles.articleCard}
-              data-cursor="OPEN"
-              onClick={() => onSelectCase(kpiCase)}
-            >
-              <HorizontalLayout
-                justify="space-between"
-                align="center"
-                mainAxisSize="max"
-                gap={8}
-              >
-                <Text size="overline" color="primary" letterSpacing="0.16em">
-                  {ASSETS.kpi.tag}
-                </Text>
-                <Text size="caption" color="neutral_600">
-                  Tap to inspect
-                </Text>
-              </HorizontalLayout>
-
-              <Spacer height={14} />
-
-              <div className={styles.kpiStage}>
-                <Image
-                  src={ASSETS.kpi.src}
-                  alt={kpiCase.title}
-                  width="100%"
-                  height="100%"
-                  fit="contain"
-                  skeleton={false}
-                />
-              </div>
-
-              <Spacer height={12} />
-              <Text size="caption" color="neutral_700" align="center">
-                {ASSETS.kpi.caption}
-              </Text>
-            </div>
-          </div>
-
-          <div
-            className="reveal-right"
-            style={{ ["--reveal-delay" as string]: "200ms" }}
-          >
-            <VerticalLayout gap={18} align={layoutAlign}>
-              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
-                <Text size="overline" color="primary" letterSpacing="0.18em">
-                  05 · ORGANIZATION
-                </Text>
-                <StatusBadge variant="neutral_400">
-                  {kpiCase.badgeText}
-                </StatusBadge>
-              </HorizontalLayout>
-
-              <Text
-                size="h1"
-                fontFamily="serif"
-                weight="bold"
-                color="dark"
-                align={textAlign}
-              >
-                {kpiCase.title}
-              </Text>
-
-              <Text
-                size="body"
-                color="neutral_700"
-                align={textAlign}
-                style={{ maxWidth: 440 }}
-              >
-                {kpiCase.summary}
-              </Text>
-
-              <Grid columns={3} gap={14} scrollDirection="none">
-                <InfoItem
-                  label="Staff Managed"
-                  align={textAlign}
-                  value={
-                    <CountUpText
-                      end={40}
-                      suffix=" Staff"
-                      active={kpiVisible}
-                    />
-                  }
-                />
-                <InfoItem
-                  label="Evaluation"
-                  align={textAlign}
-                  value={
-                    <CountUpText
-                      end={3}
-                      prefix="Every "
-                      suffix=" Mo"
-                      active={kpiVisible}
-                    />
-                  }
-                />
-                <InfoItem
-                  label="Divisions"
-                  align={textAlign}
-                  value={
-                    <CountUpText
-                      end={6}
-                      suffix=" Units"
-                      active={kpiVisible}
-                    />
-                  }
-                />
-              </Grid>
-
-              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
-                <Button
-                  variant="primary"
-                  color="primary"
-                  onClick={() => onSelectCase(kpiCase)}
-                  style={{ borderRadius: "999px", padding: "11px 24px" }}
-                >
-                  <HorizontalLayout gap={8} align="center">
-                    <span>View Case &amp; Dashboard</span>
-                    <Icon icon="arrowRight" size={15} color="white" />
-                  </HorizontalLayout>
-                </Button>
-              </HorizontalLayout>
-            </VerticalLayout>
           </div>
         </div>
       </div>

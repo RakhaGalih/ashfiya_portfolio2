@@ -1,0 +1,132 @@
+.cardPerspective {
+  perspective: 1400px;
+}
+
+.cardFlipper {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
+  cursor: pointer;
+}
+
+.cardFlipper:hover {
+  transform: translateY(-4px) rotateX(2deg);
+}
+
+.cardFlipperFlipped {
+  transform: rotateY(180deg);
+}
+
+.cardFlipperFlipped:hover {
+  transform: rotateY(180deg) translateY(-4px) rotateX(2deg);
+}
+
+.cardFace {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px;
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardFront {
+  background-color: #fcf9f5;
+  color: #1d1012;
+  border: 1.5px solid #4a000d;
+  box-shadow: 10px 14px 0px #4a000d;
+  transform: rotateY(0deg);
+}
+
+.cardBack {
+  background-color: #4a000d;
+  color: #faf6f0;
+  border: 1.5px solid rgba(201, 155, 86, 0.65);
+  box-shadow: 10px 14px 0px #c99b56;
+  transform: rotateY(180deg);
+}
+
+.pillBtn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #cbb8b4;
+  background-color: #f2ebe0;
+  color: #4a000d;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.22s ease;
+}
+
+.pillBtn:hover {
+  background-color: #e4d9cf;
+  border-color: #4a000d;
+  transform: translateY(-2px);
+}
+
+.pillBtnActive {
+  background-color: #4a000d;
+  border-color: #4a000d;
+  color: #faf6f0;
+}
+
+.pillBtnActive:hover {
+  background-color: #6e0d1e;
+  color: #faf6f0;
+}
+
+.flipToggleBtn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background-color: #4a000d;
+  color: #faf6f0;
+  border: 1px solid #c99b56;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.flipToggleBtn:hover {
+  background-color: #8a0f25;
+  transform: translateY(-1px);
+}
+
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typeCaret {
+  display: inline-block;
+  margin-left: 3px;
+  color: #4a000d;
+  font-style: normal;
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+.typeCaretGold {
+  display: inline-block;
+  margin-left: 3px;
+  color: #c99b56;
+  font-style: normal;
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+@media (max-width: 768px) {
+  .cardFace {
+    padding: 24px 20px;
+  }
+}

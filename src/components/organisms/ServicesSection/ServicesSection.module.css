@@ -1,0 +1,129 @@
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 26px;
+}
+
+.serviceCard {
+  position: relative;
+  height: 100%;
+  min-height: 244px;
+  padding: 28px 26px 30px;
+  border-radius: 10px;
+  background-color: #faf6f0;
+  color: #1d1012;
+  border: 1.5px solid #faf6f0;
+  box-shadow: 8px 10px 0px #c99b56;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    opacity 0.25s ease,
+    background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.34s ease,
+    border-color 0.34s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.serviceCard:hover:not(.serviceCardActive) {
+  opacity: 0.9;
+  transform: translate(-2px, -3px);
+  box-shadow: 10px 13px 0px #c99b56;
+}
+
+.serviceCardActive {
+  background-color: #7d0c21;
+  color: var(--cream);
+  border-color: rgba(201, 155, 86, 0.78);
+  box-shadow: 8px 10px 0px #c99b56;
+}
+
+.cardPattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(rgba(250, 246, 240, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: opacity 0.35s ease;
+}
+
+.serviceCardActive .cardPattern {
+  opacity: 0.45;
+}
+
+.iconBox {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #fcf9f5;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(43, 0, 7, 0.06);
+  transition: background-color 0.34s ease, color 0.34s ease;
+}
+
+.serviceCardActive .iconBox {
+  background-color: rgba(250, 246, 240, 0.14);
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.cardDesc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--neutral-600);
+  transition: color 0.34s ease;
+}
+
+.serviceCardActive .cardDesc {
+  color: rgba(250, 246, 240, 0.8);
+}
+
+@media (max-width: 960px) {
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .serviceGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .serviceCard {
+    min-height: 204px;
+    padding: 24px 22px;
+    gap: 24px;
+  }
+}

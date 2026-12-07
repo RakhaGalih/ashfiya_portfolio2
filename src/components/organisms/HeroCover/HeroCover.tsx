@@ -20,11 +20,13 @@ const NAV_ITEMS = [
 const ROTATING_ROLES = ["Copywriter", "Storyteller", "Researcher"];
 
 const MARQUEE_TOKENS = [
-  "80 Published Articles",
-  "70K+ Readers",
-  "23.3K F&B Engagements",
-  "Top 3 Best Intern",
-  "3x National Podiums",
+  "Cum Laude Graduate",
+  "Copywriting",
+  "Data Storytelling",
+  "Consumer Research",
+  "Brand Narrative",
+  "Social Campaigns",
+  "Editorial Strategy",
 ];
 
 export function HeroCover({ revealed = true }: { revealed?: boolean }) {
@@ -236,15 +238,17 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                   revealed ? styles.portraitArchVisible : ""
                 }`}
               >
-                <Image
-                  src={ASSETS.portrait}
-                  alt="Portrait of Dilla Agustin Nurul Ashfiya, Copywriter"
-                  width="100%"
-                  height="100%"
-                  fit="cover"
-                  objectPosition="center 22%"
-                  skeleton={false}
-                />
+                <div className={styles.portraitCrop}>
+                  <Image
+                    src={ASSETS.portrait}
+                    alt="Portrait of Dilla Agustin Nurul Ashfiya, Copywriter"
+                    width="100%"
+                    height="100%"
+                    fit="cover"
+                    objectPosition="center center"
+                    skeleton={false}
+                  />
+                </div>
                 <div className={styles.portraitVignette} />
               </div>
 

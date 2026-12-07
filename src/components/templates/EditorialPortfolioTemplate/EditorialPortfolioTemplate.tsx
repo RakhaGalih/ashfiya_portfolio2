@@ -7,7 +7,8 @@ import { EditorialCursor } from "../../organisms/EditorialCursor/EditorialCursor
 import { FooterSection } from "../../organisms/FooterSection/FooterSection";
 import { HeroCover } from "../../organisms/HeroCover/HeroCover";
 import { PreloaderCurtain } from "../../organisms/PreloaderCurtain/PreloaderCurtain";
-import { ProcessSection } from "../../organisms/ProcessSection/ProcessSection";
+import { ServicesSection } from "../../organisms/ServicesSection/ServicesSection";
+import { TestimonialsSection } from "../../organisms/TestimonialsSection/TestimonialsSection";
 import { WorksSection } from "../../organisms/WorksSection/WorksSection";
 
 export function EditorialPortfolioTemplate() {
@@ -60,8 +61,9 @@ export function EditorialPortfolioTemplate() {
       <PreloaderCurtain onComplete={() => setCurtainLifted(true)} />
       <HeroCover revealed={curtainLifted} />
       <AboutSection />
-      <ProcessSection />
+      <ServicesSection />
       <WorksSection onSelectCase={setSelectedCase} />
+      <TestimonialsSection />
       <FooterSection />
       <CaseStudyModal
         item={selectedCase}

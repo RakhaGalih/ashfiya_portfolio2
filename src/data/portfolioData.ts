@@ -9,6 +9,9 @@ import sosmedFeedImg from "../assets/photos/sosmed/feed.png";
 import sosmed1Img from "../assets/photos/sosmed/sosmed1.png";
 import sosmed3Img from "../assets/photos/sosmed/sosmed3.png";
 import sosmed4Img from "../assets/photos/sosmed/sosmed4.png";
+import reels1Video from "../assets/videos/reels/reels1.mp4";
+import reels2Video from "../assets/videos/reels/reels2.mp4";
+import reels3Video from "../assets/videos/reels/reels3.mp4";
 
 import compBusinessImg from "../assets/photos/competition/business.png";
 import compEssayImg from "../assets/photos/competition/essay.png";
@@ -41,6 +44,7 @@ export interface ReelAsset {
   src: string;
   tag: string;
   hook: string;
+  videoSrc?: string;
   reelCode?: string;
   igUrl?: string;
 }
@@ -64,7 +68,7 @@ export interface CaseStudy {
   tags: string[];
   externalUrl?: string;
   externalLabel?: string;
-  images?: { src: string; caption: string; reelCode?: string; igUrl?: string }[];
+  images?: { src: string; caption: string; videoSrc?: string; reelCode?: string; igUrl?: string }[];
 }
 
 export const GOODSTATS_PROFILE_URL = "https://goodstats.id/u/daylxyz2330?page=8";
@@ -107,6 +111,7 @@ export const ASSETS = {
       src: sosmed4Img,
       tag: "Reel · 1.7K Views",
       hook: "“My therapist said: You should chase what you love.”",
+      videoSrc: reels1Video,
       reelCode: "DfQ8ZqbT2Gd",
       igUrl: "https://www.instagram.com/reel/DfQ8ZqbT2Gd/",
     },
@@ -115,6 +120,7 @@ export const ASSETS = {
       src: sosmed3Img,
       tag: "Reel · 1.7K Views",
       hook: "“Toast!!” — Sweet & savory campus bite.",
+      videoSrc: reels2Video,
       reelCode: "DfbIIitTiJ1",
       igUrl: "https://www.instagram.com/reel/DfbIIitTiJ1/",
     },
@@ -123,6 +129,7 @@ export const ASSETS = {
       src: sosmed1Img,
       tag: "Reel · 2K Views",
       hook: "Park coffee & toast reel near Telkom University.",
+      videoSrc: reels3Video,
       reelCode: "DfTV3NLz_FQ",
       igUrl: "https://www.instagram.com/reel/DfTV3NLz_FQ/",
     },
@@ -237,6 +244,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     images: ASSETS.sosmed.map((s) => ({
       src: s.src,
       caption: `${s.tag} — ${s.hook}`,
+      videoSrc: s.videoSrc,
       reelCode: s.reelCode,
       igUrl: s.igUrl,
     })),
@@ -463,6 +471,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 export const CONTACT_INFO = {
   email: "dilla.ashfiya@example.com",
+  cvUrl: "/CV-Dilla-Agustin-Nurul-Ashfiya.pdf",
   instagramHandle: "@dashfiya_",
   instagramUrl: "https://www.instagram.com/dashfiya_",
   linkedinLabel: "Dilla Agustin",

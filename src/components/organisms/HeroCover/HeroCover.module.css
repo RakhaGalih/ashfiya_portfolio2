@@ -182,6 +182,13 @@
   opacity: 1;
 }
 
+.portraitCrop {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.38);
+  transform-origin: 50% 78%;
+}
+
 .portraitVignette {
   position: absolute;
   inset: 0;

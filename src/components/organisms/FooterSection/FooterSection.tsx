@@ -31,6 +31,25 @@ function LinkedInLogo() {
   );
 }
 
+function HireMeStar() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+    </svg>
+  );
+}
+
+const HIRE_ME_TOKENS = Array.from({ length: 16 }, (_, idx) => idx);
+
 export function FooterSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -70,13 +89,43 @@ export function FooterSection() {
       style={{
         background: "linear-gradient(180deg, #4a000d 0%, #260006 100%)",
         color: "var(--cream)",
-        padding: isMobile ? "84px 20px 34px" : "136px 36px 48px",
       }}
     >
+      {/* HIRE ME MARQUEE RIBBON */}
       <div
-        className={`reveal-block ${isVisible ? "is-visible" : ""}`}
-        style={{ maxWidth: 1120, margin: "0 auto" }}
+        className={styles.hireMarquee}
+        data-cursor="HIRE ME"
+        role="button"
+        tabIndex={0}
+        onClick={() => setEnvelopeOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setEnvelopeOpen(true);
+          }
+        }}
       >
+        <div className={styles.hireMarqueeTrack}>
+          {HIRE_ME_TOKENS.map((idx) => (
+            <span key={idx} className={styles.hireMarqueeItem}>
+              <span>HIRE ME</span>
+              <span className={styles.hireMarqueeStar}>
+                <HireMeStar />
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          padding: isMobile ? "72px 20px 34px" : "116px 36px 48px",
+        }}
+      >
+        <div
+          className={`reveal-block ${isVisible ? "is-visible" : ""}`}
+          style={{ maxWidth: 1120, margin: "0 auto" }}
+        >
         <HorizontalLayout
           justify="space-between"
           align="center"
@@ -90,7 +139,7 @@ export function FooterSection() {
             letterSpacing="0.24em"
             style={{ textTransform: "uppercase" }}
           >
-            04 / CONTACT
+            06 / CONTACT
           </Text>
           <Text size="caption" fontFamily="sans" color="neutral_300">
             Bandung · Remote
@@ -170,6 +219,21 @@ export function FooterSection() {
                     <span>{CONTACT_INFO.goodstatsLabel}</span>
                   </a>
                 </HorizontalLayout>
+              </div>
+
+              <div
+                className="reveal-stagger"
+                style={{ ["--reveal-delay" as string]: "290ms" }}
+              >
+                <a
+                  href={CONTACT_INFO.cvUrl}
+                  download="CV-Dilla-Agustin-Nurul-Ashfiya.pdf"
+                  className={styles.cvDownloadBtn}
+                  data-cursor="CV"
+                >
+                  <Icon icon="download" size={16} color="primary_dark" />
+                  <span>Download CV</span>
+                </a>
               </div>
 
               <div
@@ -354,6 +418,7 @@ export function FooterSection() {
             “{PROFILE.motto}”
           </Text>
         </HorizontalLayout>
+        </div>
       </div>
     </footer>
   );

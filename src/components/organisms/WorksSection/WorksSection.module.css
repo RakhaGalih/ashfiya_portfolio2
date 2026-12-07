@@ -225,80 +225,215 @@
   box-shadow: 0 12px 28px rgba(40, 0, 8, 0.1);
 }
 
-.researchStage {
-  width: 100%;
-  aspect-ratio: 661 / 519;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid #cbb8b4;
-  background: #ffffff;
+/* 2-Column Editorial Project Grid */
+.projectCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.kpiStage {
-  width: 100%;
-  aspect-ratio: 1022 / 529;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid #cbb8b4;
-  background: #ffffff;
+.projectCardWideWrap {
+  grid-column: 1 / -1;
 }
 
-/* Competition Polaroid + Medal */
-.polaroidCard {
+.projectCard {
   position: relative;
-  background: #fcf9f5;
-  border: 1px solid #cbb8b4;
-  border-radius: 4px;
-  padding: 12px 12px 18px;
-  box-shadow: 0 12px 28px rgba(40, 0, 8, 0.08);
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f3eee6;
+  border: 1px solid rgba(201, 155, 86, 0.32);
+  box-shadow: 0 20px 44px rgba(15, 0, 3, 0.34);
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition:
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.34s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s ease,
+    border-color 0.3s ease;
 }
 
-.polaroidCard:hover {
-  transform: translateY(-8px) rotate(0deg) !important;
-  box-shadow: 10px 16px 0px #4a000d;
+.projectCardWide {
+  aspect-ratio: 21 / 9;
 }
 
-.medalHolder {
+.projectCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 155, 86, 0.65);
+  box-shadow: 0 24px 52px rgba(43, 0, 7, 0.22);
+}
+
+.projectCardMedia {
   position: absolute;
-  top: -14px;
-  right: 12px;
-  z-index: 6;
-  filter: drop-shadow(0 6px 12px rgba(20, 0, 4, 0.28));
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  inset: 0;
+  background: #f5f1eb;
 }
 
-.polaroidCard:hover .medalHolder {
-  transform: scale(1.1) rotate(-6deg);
+.projectCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.indexRow {
-  padding: 22px 16px;
-  cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+.projectCard:hover .projectCardImg {
+  transform: scale(1.045);
 }
 
-.indexRow:hover {
-  background-color: #4a000d;
+.projectCardTop {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 0;
+}
+
+.projectTopTag {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4a000d;
+  background: rgba(250, 246, 240, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.projectTopBadge {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #faf6f0;
-  padding-left: 26px;
+  background: rgba(74, 0, 13, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 155, 86, 0.45);
+  padding: 6px 12px;
+  border-radius: 999px;
 }
 
-.indexRow:hover .rowSubtle {
-  color: #e6c38d !important;
+.projectCardShade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(43, 0, 7, 0.04) 0%,
+    rgba(43, 0, 7, 0.08) 32%,
+    rgba(62, 0, 11, 0.82) 70%,
+    #260006 100%
+  );
 }
 
-.indexRow:hover .rowMain {
-  color: #faf6f0 !important;
+.projectCardBottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 24px;
+}
+
+.projectCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.projectCardKicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6c38d;
+}
+
+.projectCardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #faf6f0;
+}
+
+.projectCardSubtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(250, 246, 240, 0.82);
+}
+
+.projectCardArrow {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 246, 240, 0.14);
+  border: 1px solid rgba(250, 246, 240, 0.28);
+  color: #faf6f0;
+  font-size: 18px;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .projectCardArrow {
+  background: #c99b56;
+  border-color: #c99b56;
+  color: #2b0007;
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 768px) {
+  .projectCardGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .projectCardWideWrap {
+    grid-column: auto;
+  }
+
+  .projectCard,
+  .projectCardWide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .projectCardTop {
+    padding: 14px 14px 0;
+  }
+
+  .projectCardBottom {
+    padding: 16px 18px 18px;
+  }
+
   .fanContainer {
     flex-direction: column;
     align-items: center;

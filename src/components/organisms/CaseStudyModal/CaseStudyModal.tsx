@@ -176,7 +176,7 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
               >
                 {item.images.map((img) => {
                   const isPlaying =
-                    img.reelCode && activeEmbedCode === img.reelCode;
+                    Boolean(img.videoSrc) && activeEmbedCode === img.videoSrc;
                   return (
                     <div
                       key={img.src}
@@ -205,17 +205,20 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                           padding: isPlaying ? 0 : 8,
                         }}
                       >
-                        {isPlaying && img.reelCode ? (
-                          <iframe
-                            title={img.caption}
-                            src={`https://www.instagram.com/reel/${img.reelCode}/embed/`}
+                        {isPlaying && img.videoSrc ? (
+                          <video
+                            src={img.videoSrc}
+                            poster={img.src}
+                            controls
+                            autoPlay
+                            playsInline
+                            loop
                             style={{
                               width: "100%",
                               height: "100%",
-                              border: "none",
+                              objectFit: "contain",
+                              backgroundColor: "#140507",
                             }}
-                            allow="autoplay; encrypted-media; picture-in-picture"
-                            allowFullScreen
                           />
                         ) : (
                           <Image
@@ -253,14 +256,14 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                           </Text>
 
                           <HorizontalLayout gap={6} align="center" justify={rowJustify}>
-                            {img.reelCode && (
+                            {img.videoSrc && (
                               <Button
                                 type="button"
                                 variant="primary"
                                 color="primary"
                                 onClick={() =>
                                   setActiveEmbedCode(
-                                    isPlaying ? null : img.reelCode!
+                                    isPlaying ? null : img.videoSrc!
                                   )
                                 }
                                 style={{
